@@ -42,34 +42,28 @@ const HangmanCanvas: React.FC<HangmanCanvasProps> = ({ wrongGuesses }) => {
     const drawLeftLeg = () => draw(100, 105, 75, 130);
     const drawRightLeg = () => draw(100, 105, 125, 130);
 
-    const drawParts = [
-      drawGallowsBase,      
-      drawGallowsVertical,  
-      drawGallowsHorizontal, 
-      drawNoose,       
-      drawHead,              
-      drawBody,             
-      drawLeftArm,           
-      drawRightArm,          
-      drawLeftLeg,           
-      drawRightLeg           
+    const gallowsParts = [
+      drawGallowsBase,
+      drawGallowsVertical,
+      drawGallowsHorizontal,
+      drawNoose,
     ];
 
-    const drawingOrder = [
-        drawGallowsBase,
-        drawGallowsVertical,
-        drawGallowsHorizontal,
-        drawNoose,
-        drawHead,
-        drawBody,
-        drawLeftArm,
-        drawRightArm,
-        drawLeftLeg,
-        drawRightLeg
+    const bodyParts = [
+      drawHead,
+      drawBody,
+      drawLeftArm,
+      drawRightArm,
+      drawLeftLeg,
+      drawRightLeg,
     ];
 
-    for (let i = 0; i < wrongGuesses + 4 && i < drawingOrder.length; i++) { 
-        drawingOrder[i]();
+    // Always draw the gallows
+    gallowsParts.forEach(part => part());
+
+    // Draw body parts based on wrong guesses
+    for (let i = 0; i < wrongGuesses && i < bodyParts.length; i++) {
+      bodyParts[i]();
     }
 
 
